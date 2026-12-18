@@ -736,8 +736,9 @@
               </div>
             </div>
             <div class="contact-actions">
-              <a href="https://www.google.com/maps/dir/?api=1&destination=Kaz%C4%B1m+Karabekir+Pa%C5%9Fa+Mahallesi%2C+Orhan+%C5%9Eerifsoy+Caddesi%2C+%C3%96zlem+Plaza+B+Blok%2C+Yakutiye%2C+Erzurum" target="_blank" rel="noopener noreferrer" class="btn btn-red btn-sm">Yol Tarifi Al</a>
-              <a href="tel:+904422335279" class="btn btn-navy btn-sm">Hemen Ara</a>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=Kaz%C4%B1m+Karabekir+Pa%C5%9Fa+Mahallesi%2C+Orhan+%C5%9Eerifsoy+Caddesi%2C+%C3%96zlem+Plaza+B+Blok%2C+Yakutiye%2C+Erzurum" target="_blank" rel="noopener noreferrer" class="btn btn-red btn-sm">Google Haritalar</a>
+              <a href="https://maps.apple.com/?daddr=Kaz%C4%B1m+Karabekir+Pa%C5%9Fa+Mahallesi%2C+Orhan+%C5%9Eerifsoy+Caddesi%2C+%C3%96zlem+Plaza+B+Blok%2C+Yakutiye%2C+Erzurum&dirflg=d" target="_blank" rel="noopener noreferrer" class="btn btn-navy btn-sm">Apple Haritalar</a>
+              <a href="tel:+904422335279" class="btn btn-outline btn-sm">Hemen Ara</a>
               <a href="https://wa.me/905436480025" target="_blank" rel="noopener noreferrer" class="btn btn-green btn-sm">WhatsApp</a>
               <button type="button" class="btn btn-outline btn-sm copy-btn" data-copy="Kazım Karabekir Paşa Mahallesi, Orhan Şerifsoy Caddesi, Özlem Plaza B Blok Kat: 4 No: 16, Yakutiye / Erzurum">Adresi Kopyala</button>
             </div>
@@ -775,8 +776,9 @@
               </div>
             </div>
             <div class="contact-actions">
-              <a href="https://www.google.com/maps/dir/?api=1&destination=Mehmet+Akif+Ersoy+Mahallesi%2C+Aksoy+Cami+Sokak+No%3A19%2F11%2C+%C3%87iftlikk%C3%B6y%2C+Yalova" target="_blank" rel="noopener noreferrer" class="btn btn-red btn-sm">Yol Tarifi Al</a>
-              <a href="tel:+905541835525" class="btn btn-navy btn-sm">Hemen Ara</a>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=Mehmet+Akif+Ersoy+Mahallesi%2C+Aksoy+Cami+Sokak+No%3A19%2F11%2C+%C3%87iftlikk%C3%B6y%2C+Yalova" target="_blank" rel="noopener noreferrer" class="btn btn-red btn-sm">Google Haritalar</a>
+              <a href="https://maps.apple.com/?daddr=Mehmet+Akif+Ersoy+Mahallesi%2C+Aksoy+Cami+Sokak+No%3A19%2F11%2C+%C3%87iftlikk%C3%B6y%2C+Yalova&dirflg=d" target="_blank" rel="noopener noreferrer" class="btn btn-navy btn-sm">Apple Haritalar</a>
+              <a href="tel:+905541835525" class="btn btn-outline btn-sm">Hemen Ara</a>
               <a href="https://wa.me/905541835525" target="_blank" rel="noopener noreferrer" class="btn btn-green btn-sm">WhatsApp</a>
               <button type="button" class="btn btn-outline btn-sm copy-btn" data-copy="Mehmet Akif Ersoy Mahallesi, Aksoy Cami Sokak, No: 19/11, Çiftlikköy / Yalova">Adresi Kopyala</button>
             </div>
@@ -1013,7 +1015,7 @@
     function initMaps() {
       if (typeof L === 'undefined') return;
       const tileUrl = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}';
-      const addPin = (elId, coords, title, addr, dirUrl) => {
+      const addPin = (elId, coords, title, addr, googleUrl, appleUrl) => {
         const el = document.getElementById(elId);
         if (!el) return;
         try {
@@ -1021,12 +1023,12 @@
           const map = L.map(el, { scrollWheelZoom: false }).setView(coords, 14);
           L.tileLayer(tileUrl, { maxZoom: 19, attribution: 'Tiles © Esri' }).addTo(map);
           L.circleMarker(coords, { radius: 9, fillColor: '#DF2726', color: '#fff', weight: 3, fillOpacity: 1 }).addTo(map)
-            .bindPopup(`<strong>${title}</strong><br/>${addr}<br/><a href="${dirUrl}" target="_blank" rel="noopener noreferrer" style="color:#DF2726;font-weight:700;">Yol Tarifi Al →</a>`);
+            .bindPopup(`<strong>${title}</strong><br/>${addr}<br/><div style="margin-top:6px;display:flex;gap:10px;"><a href="${googleUrl}" target="_blank" rel="noopener noreferrer" style="color:#DF2726;font-weight:700;">Google Haritalar</a><a href="${appleUrl}" target="_blank" rel="noopener noreferrer" style="color:#173652;font-weight:700;">Apple Haritalar</a></div>`);
           setTimeout(() => map.invalidateSize(), 250);
         } catch (e) {}
       };
-      addPin('mapErzurum', [39.9056, 41.2657], 'Yavuzlar Sigorta — Erzurum Merkez', 'Kazım Karabekir Paşa Mah., Orhan Şerifsoy Cad., Özlem Plaza B Blok Kat: 4 No: 16, Yakutiye', 'https://www.google.com/maps/dir/?api=1&destination=Kaz%C4%B1m+Karabekir+Pa%C5%9Fa+Mahallesi%2C+Orhan+%C5%9Eerifsoy+Caddesi%2C+%C3%96zlem+Plaza+B+Blok%2C+Yakutiye%2C+Erzurum');
-      addPin('mapYalova', [40.6463, 29.3047], 'Yavuzlar Sigorta — Yalova Şube', 'Mehmet Akif Ersoy Mah., Aksoy Cami Sk., No: 19/11, Çiftlikköy', 'https://www.google.com/maps/dir/?api=1&destination=Mehmet+Akif+Ersoy+Mahallesi%2C+Aksoy+Cami+Sokak+No%3A19%2F11%2C+%C3%87iftlikk%C3%B6y%2C+Yalova');
+      addPin('mapErzurum', [39.9056, 41.2657], 'Yavuzlar Sigorta — Erzurum Merkez', 'Kazım Karabekir Paşa Mah., Orhan Şerifsoy Cad., Özlem Plaza B Blok Kat: 4 No: 16, Yakutiye', 'https://www.google.com/maps/dir/?api=1&destination=Kaz%C4%B1m+Karabekir+Pa%C5%9Fa+Mahallesi%2C+Orhan+%C5%9Eerifsoy+Caddesi%2C+%C3%96zlem+Plaza+B+Blok%2C+Yakutiye%2C+Erzurum', 'https://maps.apple.com/?daddr=Kaz%C4%B1m+Karabekir+Pa%C5%9Fa+Mahallesi%2C+Orhan+%C5%9Eerifsoy+Caddesi%2C+%C3%96zlem+Plaza+B+Blok%2C+Yakutiye%2C+Erzurum&dirflg=d');
+      addPin('mapYalova', [40.6463, 29.3047], 'Yavuzlar Sigorta — Yalova Şube', 'Mehmet Akif Ersoy Mah., Aksoy Cami Sk., No: 19/11, Çiftlikköy', 'https://www.google.com/maps/dir/?api=1&destination=Mehmet+Akif+Ersoy+Mahallesi%2C+Aksoy+Cami+Sokak+No%3A19%2F11%2C+%C3%87iftlikk%C3%B6y%2C+Yalova', 'https://maps.apple.com/?daddr=Mehmet+Akif+Ersoy+Mahallesi%2C+Aksoy+Cami+Sokak+No%3A19%2F11%2C+%C3%87iftlikk%C3%B6y%2C+Yalova&dirflg=d');
     }
 
     document.addEventListener('DOMContentLoaded', () => {
