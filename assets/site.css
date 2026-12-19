@@ -50,3 +50,10 @@
 @media(max-width:1150px){.brand{width:255px;gap:9px}.brand-mark{width:46px;height:46px;flex-basis:46px}.brand .brand-mark img{width:36px;height:36px}.brand-type strong{font-size:18px}.brand-type span{font-size:8px}}
 @media(max-width:960px){.brand{width:290px}.brand-type strong{font-size:20px}.brand-type span{font-size:8.8px}}
 @media(max-width:650px){.brand{width:min(250px,72vw);gap:8px}.brand-mark{width:42px;height:42px;flex-basis:42px;border-radius:10px}.brand .brand-mark img{width:34px;height:34px}.brand-type strong{font-size:clamp(15px,4.5vw,18px)}.brand-type span{font-size:clamp(7px,2.05vw,8.3px);letter-spacing:0}.hero-copy>.eyebrow:before{width:18px}}
+
+/* Üst menü: ışıklı amblemin dikey eksende dönüşü */
+.brand-mark{perspective:220px}
+.brand .brand-mark img{transform-origin:center;animation:brand-rotate-y 8s ease-in-out infinite}
+@keyframes brand-rotate-y{0%,12%{transform:rotateY(0deg)}62%,100%{transform:rotateY(360deg)}}
+.brand:hover .brand-mark img,.brand:focus-visible .brand-mark img{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.brand .brand-mark img{animation:none}}
