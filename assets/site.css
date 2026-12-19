@@ -31,8 +31,8 @@
 @media(max-width:650px){.story-grid,.gallery-grid{grid-template-columns:1fr;gap:16px}.story-card img{height:215px}.gallery-link img{height:270px}.award-gallery .gallery-link img{height:280px}.branch-pending{align-items:flex-start;flex-direction:column}.office-gallery-head{margin-top:30px}}
 
 /* Footer emblem: frame the illuminated sign without altering the source photo. */
-.foot-emblem{width:136px;height:136px;position:relative;overflow:hidden;border-radius:50%;margin:0 0 20px;background:#b7b9b7;box-shadow:0 0 20px #c9d9e020;border:1px solid #ffffff48}
-.foot-brand .foot-emblem img{display:block;position:absolute;width:360%;max-width:none;height:auto;left:-145%;top:-75.375%;margin:0;padding:0;border-radius:0;background:none}
+.foot-emblem{width:136px;height:136px;position:relative;display:grid;place-items:center;margin:0 0 20px;background:none;overflow:visible}
+.foot-brand .foot-emblem img{display:block;position:static;width:100%;max-width:none;height:auto;margin:0;padding:0;border-radius:0;background:none;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #fffb) drop-shadow(0 0 10px #fff6)}
 @media(max-width:650px){.foot-emblem{width:116px;height:116px}}
 
 .foot-brand{text-align:center;display:flex;flex-direction:column;align-items:center}.foot-company{margin:0;line-height:1.55}.foot-company strong{display:block;color:#fff;font-size:16px;font-weight:700}.foot-company span{display:block;font-size:13px;color:#cbd9e5}
