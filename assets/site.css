@@ -29,3 +29,8 @@
 .photo-dialog-bar{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:5px 8px 12px}
 .photo-dialog-bar button{background:white;color:var(--navy);border:0;border-radius:6px;padding:6px 13px;font-weight:700}
 @media(max-width:650px){.story-grid,.gallery-grid{grid-template-columns:1fr;gap:16px}.story-card img{height:215px}.gallery-link img{height:270px}.award-gallery .gallery-link img{height:280px}.branch-pending{align-items:flex-start;flex-direction:column}.office-gallery-head{margin-top:30px}}
+
+/* Footer emblem: frame the illuminated sign without altering the source photo. */
+.foot-emblem{width:136px;height:136px;position:relative;overflow:hidden;border-radius:50%;margin:0 0 20px;background:#b7b9b7;box-shadow:0 0 20px #c9d9e020;border:1px solid #ffffff48}
+.foot-brand .foot-emblem img{display:block;position:absolute;width:314.754%;max-width:none;height:auto;left:-112.705%;top:-139.344%;margin:0;padding:0;border-radius:0;background:none}
+@media(max-width:650px){.foot-emblem{width:116px;height:116px}}
