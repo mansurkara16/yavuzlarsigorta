@@ -36,3 +36,17 @@
 @media(max-width:650px){.foot-emblem{width:116px;height:116px}}
 
 .foot-brand{text-align:center;display:flex;flex-direction:column;align-items:center}.foot-company{margin:0;line-height:1.55}.foot-company strong{display:block;color:#fff;font-size:16px;font-weight:700}.foot-company span{display:block;font-size:13px;color:#cbd9e5}
+
+/* Clear, responsive corporate masthead. */
+.brand{width:310px;display:flex;align-items:center;gap:11px;line-height:1.1}
+.brand-mark{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;border-radius:12px;background:var(--navy);box-shadow:0 3px 8px #142c4425}
+.brand .brand-mark img{display:block;width:41px;height:41px;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px #fff8)}
+.brand-type{min-width:0;display:flex;flex-direction:column;gap:5px;white-space:nowrap}
+.brand-type strong{font-size:22px;font-weight:800;letter-spacing:-.035em;color:var(--red)}
+.brand-type span{font-size:9.3px;font-weight:700;letter-spacing:.035em;color:#526779}
+.header{box-shadow:0 3px 15px #132b4510}
+.hero-copy>.eyebrow{display:flex;align-items:center;gap:10px}
+.hero-copy>.eyebrow:before{content:"";width:28px;height:2px;background:var(--red);border-radius:3px;flex-shrink:0}
+@media(max-width:1150px){.brand{width:255px;gap:9px}.brand-mark{width:46px;height:46px;flex-basis:46px}.brand .brand-mark img{width:36px;height:36px}.brand-type strong{font-size:18px}.brand-type span{font-size:8px}}
+@media(max-width:960px){.brand{width:290px}.brand-type strong{font-size:20px}.brand-type span{font-size:8.8px}}
+@media(max-width:650px){.brand{width:min(250px,72vw);gap:8px}.brand-mark{width:42px;height:42px;flex-basis:42px;border-radius:10px}.brand .brand-mark img{width:34px;height:34px}.brand-type strong{font-size:clamp(15px,4.5vw,18px)}.brand-type span{font-size:clamp(7px,2.05vw,8.3px);letter-spacing:0}.hero-copy>.eyebrow:before{width:18px}}
