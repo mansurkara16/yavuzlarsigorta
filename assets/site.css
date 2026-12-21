@@ -154,3 +154,30 @@
  .top-inner .top-socials > a { width: 25px; height: 25px; }
  .contact-socials { padding: 18px; }
 }
+
+/* İki ofis için WhatsApp seçimi. */
+.top-inner>span{flex-shrink:0;white-space:nowrap}
+.top-inner>div{gap:5px 14px}
+.wa-picker{position:fixed;bottom:22px;right:22px;z-index:15}
+.wa-picker>.floating{position:static;cursor:pointer;list-style:none;width:max-content;margin-left:auto}
+.wa-picker>.floating::-webkit-details-marker{display:none}
+.wa-picker>.floating>svg{flex:0 0 auto}
+.wa-picker>.floating:focus-visible{outline:3px solid #438cbe;outline-offset:4px}
+.wa-chevron{font-size:14px;line-height:1;transition:transform .2s}
+.wa-picker[open] .wa-chevron{transform:rotate(180deg)}
+.wa-panel{position:absolute;bottom:calc(100% + 10px);right:0;width:min(276px,calc(100vw - 24px));padding:12px;background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 7px 30px #10284328;color:var(--ink)}
+.wa-panel>p{font-weight:700;font-size:14px;margin:0 0 8px 4px}
+.wa-panel>a{display:flex;align-items:center;gap:11px;border-radius:10px;padding:10px 8px;background:#edf8f2}
+.wa-panel>a+a{margin-top:6px}
+.wa-panel>a:hover{background:#d9f0e4}
+.wa-panel>a>svg{color:#08784b;flex:0 0 auto}
+.wa-panel strong,.wa-panel small{display:block;line-height:1.4}
+.wa-panel strong{font-size:14px}
+.wa-panel small{color:var(--muted);font-size:12px}
+.wa-arrow{margin-left:auto;color:#08784b;font-size:18px}
+@media(max-width:650px){
+ .top-inner>div{gap:3px 10px}
+ .wa-picker{bottom:12px;right:12px}
+ .wa-picker>.floating>svg{width:18px;height:18px}
+}
+@media(prefers-reduced-motion:reduce){.wa-chevron{transition:none}}
