@@ -1,0 +1,5 @@
+/* Original insurer marks: keep aspect ratio, local assets and existing quote links. */
+.partner-logo{display:block;width:clamp(108px,10.5vw,140px);height:68px;flex:0 0 clamp(108px,10.5vw,140px);object-fit:contain;object-position:center;background:#fff}
+.partner-card>span{min-width:0;overflow-wrap:break-word}
+@media(max-width:650px){.partner-logo{width:116px;height:56px;flex-basis:116px}}
+@media(max-width:360px){.partner-logo{width:96px;flex-basis:96px}}
