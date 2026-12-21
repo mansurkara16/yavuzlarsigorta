@@ -123,3 +123,22 @@
   .header { animation: none; }
   .header nav > a.btn.primary::after { display: none; }
 }
+
+/* Kurumsal sosyal medya bağlantıları: harici uygulama veya takip kodu yok. */
+.social-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.social-link svg { flex: 0 0 auto; }
+.top-socials { display: inline-flex; align-items: center; gap: 9px; }
+.top-inner .top-socials > a { display: inline-flex; width: 27px; height: 27px; border-radius: 5px; }
+.top-socials .social-link:hover, .foot-socials .social-link:hover { background: rgba(255,255,255,.16); color: #fff; }
+.foot-socials { display: flex; gap: 10px; margin-top: 14px; }
+.foot-socials .social-link { width: 38px; height: 38px; border: 1px solid #ffffff45; border-radius: 8px; }
+.contact-socials { margin-top: 28px; padding: 22px 24px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); }
+.contact-socials h2 { font-size: 22px; margin-bottom: 14px; }
+.contact-social-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.contact-social-links .social-link { justify-content: flex-start; border: 1px solid var(--border); border-radius: 8px; background: #fff; padding: 11px 14px; font-size: 14px; font-weight: 700; }
+.contact-social-links .social-link:hover { border-color: var(--red); color: var(--red); }
+@media(max-width:650px) {
+ .top-socials { gap: 4px; }
+ .top-inner .top-socials > a { width: 25px; height: 25px; }
+ .contact-socials { padding: 18px; }
+}
