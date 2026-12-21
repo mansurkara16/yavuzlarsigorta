@@ -89,3 +89,37 @@
 }
 .merkez-cover .gallery-link img{height:auto;aspect-ratio:4/3;object-fit:contain}
 @media(min-width:651px){.merkez-gallery>.gallery-item:last-child:nth-child(odd){grid-column:1/-1;width:calc((100% - 24px)/2);justify-self:center}}
+
+/* Teklif Al: amblem dönüşünü tamamladığında kısa, zarif ışık geçişi. */
+@property --quote-sweep-x {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: -110%;
+}
+.header {
+  animation: quote-light-cycle 8s linear infinite;
+}
+.header nav > a.btn.primary {
+  position: relative;
+  overflow: hidden;
+}
+.header nav > a.btn.primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 28%, rgba(255,255,255,.60) 50%, transparent 72%) top / 100% 2px no-repeat,
+    linear-gradient(115deg, transparent 28%, rgba(255,255,255,.38) 50%, transparent 72%) bottom / 100% 2px no-repeat,
+    linear-gradient(115deg, transparent 20%, rgba(255,255,255,.08) 50%, transparent 80%);
+  transform: translateX(var(--quote-sweep-x, -110%));
+}
+@keyframes quote-light-cycle {
+  0%, 63% { --quote-sweep-x: -110%; }
+  76%, 100% { --quote-sweep-x: 110%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header { animation: none; }
+  .header nav > a.btn.primary::after { display: none; }
+}
