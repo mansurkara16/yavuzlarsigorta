@@ -57,3 +57,35 @@
 @keyframes brand-rotate-y{0%,12%{transform:rotateY(0deg)}62%,100%{transform:rotateY(360deg)}}
 .brand:hover .brand-mark img,.brand:focus-visible .brand-mark img{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.brand .brand-mark img{animation:none}}
+
+/* İletişim şeridi ve menü yüksekliğine yakın ışıklı amblem. */
+.top-inner>div{align-items:center;flex-wrap:wrap;gap:8px 24px}
+.top-inner>div a{white-space:nowrap}
+.top-whatsapp{display:inline-flex;align-items:center;gap:5px}
+.top-whatsapp svg{flex-shrink:0;color:#67e4a2}
+.brand{width:auto;max-width:100%}
+.brand-mark{width:80px;height:80px;flex-basis:80px}
+.brand .brand-mark img{width:72px;height:72px}
+@media(max-width:1150px){
+ .brand-mark{width:76px;height:76px;flex-basis:76px}
+ .brand .brand-mark img{width:68px;height:68px}
+ .nav-wrap{gap:12px}
+}
+@media(max-width:960px){
+ .top-inner>div a:last-child{display:inline}
+ .top-inner{flex-wrap:wrap;justify-content:center;text-align:center;padding:5px 0;gap:4px 16px}
+ .top-inner>div{justify-content:center;gap:5px 18px}
+ .brand-mark{width:66px;height:66px;flex-basis:66px}
+ .brand .brand-mark img{width:60px;height:60px}
+ .brand-type{white-space:nowrap}
+}
+@media(max-width:650px){
+ .top-inner>div{gap:3px 12px}
+ .top-inner{font-size:11px}
+ .brand{width:auto;gap:8px}
+ .brand-type strong{font-size:clamp(14px,4.25vw,18px)}
+ .brand-type span{font-size:clamp(7px,1.9vw,8px)}
+ .nav-wrap{gap:8px}
+}
+.merkez-cover .gallery-link img{height:auto;aspect-ratio:4/3;object-fit:contain}
+@media(min-width:651px){.merkez-gallery>.gallery-item:last-child:nth-child(odd){grid-column:1/-1;width:calc((100% - 24px)/2);justify-self:center}}
