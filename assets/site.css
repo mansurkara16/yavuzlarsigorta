@@ -230,3 +230,12 @@
 .sc-image-position{object-position:50% 56%}
 .sc-space-bottom{margin-bottom:20px}
 .sc-sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Branch-specific advisor contact: independent, accessible links without JS. */
+.advisor-options{display:grid;gap:10px;min-width:0}
+.advisor-office{display:grid;gap:3px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg);min-width:0}
+.advisor-office strong{font-size:14px;color:var(--navy)}
+.advisor-office a{display:flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere}
+.advisor-phone{font-weight:700;color:var(--ink)}
+.advisor-phone:hover{color:var(--red);text-decoration:underline}
+.advisor-wa{color:var(--red);font-weight:700;font-style:italic}
