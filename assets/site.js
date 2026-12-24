@@ -24,3 +24,42 @@ document.addEventListener('DOMContentLoaded',()=>{
  form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;const text=['Merhaba, Yavuzlar Sigorta’dan teklif almak istiyorum.','Branş: '+service.selectedOptions[0].text,'İletişim noktası: '+branch.selectedOptions[0].text,partner.value?'Şirket tercihi: '+partner.value:'',name.value.trim()?'Ad soyad: '+name.value.trim():'',note.value.trim()?'Not: '+note.value.trim():''].filter(Boolean).join('\n');preview.textContent=text;const number=branch.value==='sube'?'905541835525':'905436480025';send.href='https://wa.me/'+number+'?text='+encodeURIComponent(text);form.hidden=true;result.hidden=false;result.querySelector('h3').setAttribute('tabindex','-1');result.querySelector('h3').focus();});
  document.querySelector('#copy-quote').addEventListener('click',()=>copy(preview.textContent));document.querySelector('#edit-quote').addEventListener('click',()=>{result.hidden=true;form.hidden=false;service.focus();});
 });
+
+// Common WhatsApp quote/support flow. Existing FAQ-only popovers remain independent.
+document.addEventListener('DOMContentLoaded',()=>{
+  const floatingWa = document.querySelector('.wa-picker[data-wa-common]');
+  if (floatingWa) {
+    const purposeStep = floatingWa.querySelector('[data-wa-purpose-step]');
+    const branchStep = floatingWa.querySelector('[data-wa-branch-step]');
+    const branchHeading = floatingWa.querySelector('[data-wa-branch-heading]');
+    const branchLinks = Array.from(floatingWa.querySelectorAll('[data-branch-link]'));
+    let lastPurpose = null;
+    function resetPurpose() {
+      purposeStep.hidden = false;
+      branchStep.hidden = true;
+    }
+    floatingWa.querySelectorAll('[data-wa-purpose]').forEach(button => {
+      button.addEventListener('click', () => {
+        lastPurpose = button;
+        const quote = button.dataset.waPurpose === 'teklif';
+        const message = quote ? 'Merhaba, sigorta teklifi almak istiyorum.' : 'Merhaba, sigorta konusunda destek almak veya soru sormak istiyorum.';
+        branchHeading.textContent = (quote ? 'Teklif için' : 'Destek için') + ' ofis seçin';
+        branchLinks.forEach(link => {
+          const url = new URL(link.href);
+          url.searchParams.set('text', message);
+          link.href = url.toString();
+        });
+        purposeStep.hidden = true;
+        branchStep.hidden = false;
+        branchLinks[0]?.focus();
+      });
+    });
+    floatingWa.querySelector('[data-wa-back]').addEventListener('click', () => {
+      resetPurpose();
+      lastPurpose?.focus();
+    });
+    floatingWa.addEventListener('toggle', () => {
+      if (!floatingWa.open) resetPurpose();
+    });
+  }
+});
