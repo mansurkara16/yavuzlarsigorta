@@ -4,8 +4,6 @@
 @media(max-width:650px){.container{width:calc(100% - 32px)}.top-inner{min-height:35px;font-size:11px;gap:8px}.top-inner>div{gap:0}.brand{width:min(235px,72vw)}.hero{padding:30px 0}.hero-grid,.split,.detail-grid,.quote-grid,.faq-layout,.branch-grid{grid-template-columns:1fr}.hero-copy{padding:0}.hero h1{font-size:clamp(40px,10vw,58px)}.hero-copy>p{font-size:17px;margin:18px 0 22px}.hero-caption{margin-top:15px}.hero-image>img{height:270px}.image-note{font-size:12px;padding:10px;bottom:12px;left:12px;right:12px}.trust-grid{grid-template-columns:repeat(2,1fr);gap:18px;padding:20px 0}.trust-grid>div:nth-child(3){border-left:0}.trust-grid strong{font-size:26px}.trust-grid span{font-size:12px}.section{padding-top:42px;padding-bottom:42px}.section-head{margin-bottom:24px}.section-head p{font-size:16px}.service-grid{grid-template-columns:1fr;gap:16px}.service-img,.service-symbol{height:145px}.service-content{padding:18px}.partner-grid{grid-template-columns:1fr;gap:10px}.partner-card{padding:13px;min-height:78px}.partner-abbr{width:48px;height:48px}.feature-image img{min-height:220px;max-height:300px}.cta-wrap{padding-bottom:38px}.cta{padding:25px;flex-direction:column;align-items:flex-start}.foot-grid{gap:25px;grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand,.foot-grid>div:last-child{grid-column:1/-1}.foot-bottom{flex-direction:column;gap:8px;padding-bottom:20px}.floating{bottom:12px;right:12px;padding:7px 13px;font-size:12px}.page-intro{padding:26px 0 35px}.page-intro p{font-size:16px}.process-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.form-card{padding:20px}.branch-card{padding:20px}address{min-height:0}.actions .btn{font-size:14px}.hero .actions{gap:10px}.hero .actions .btn{padding:12px 15px}.quote-grid aside{order:2}.quote-grid .form-card{order:1}.faq-layout aside{margin:0}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 .feature-image{position:relative}.image-caption{position:absolute;bottom:12px;right:12px;background:#102843b8;color:white;border-radius:5px;padding:4px 8px;font-size:11px}
 
-.preview-notice{background:#fff3ce;color:#594400;text-align:center;font-size:12px;font-weight:700;padding:6px 12px}
-
 /* Kurumsal fotoğraf galerileri */
 .story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .story-card{display:block;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:white;transition:box-shadow .2s,transform .2s}
@@ -57,6 +55,7 @@
 @keyframes brand-rotate-y{0%,12%{transform:rotateY(0deg)}62%,100%{transform:rotateY(360deg)}}
 .brand:hover .brand-mark img,.brand:focus-visible .brand-mark img{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.brand .brand-mark img{animation:none}}
+
 
 /* İletişim şeridi ve menü yüksekliğine yakın ışıklı amblem. */
 .top-inner>div{align-items:center;flex-wrap:wrap;gap:8px 24px}
