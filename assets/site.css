@@ -239,3 +239,7 @@
 .advisor-phone{font-weight:700;color:var(--ink)}
 .advisor-phone:hover{color:var(--red);text-decoration:underline}
 .advisor-wa{color:var(--red);font-weight:700;font-style:italic}
+
+/* Diğer Sigortalar: dar kartlarda dört temayı da koru. */
+.service-img img.service-collage{object-fit:contain;background:#edf1f5}
+@media (min-width:415px) and (max-width:650px){.service-img img.service-collage{object-fit:cover}}
